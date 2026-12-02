@@ -1,0 +1,10 @@
+name = "fertibot-api"
+main = "api/worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://jebastin1107.github.io"
+GEMINI_MODEL = "gemini-2.5-flash"
+
+# Set GEMINI_API_KEY as a Cloudflare Worker secret, never in this file.
+# Optional: configure a Cloudflare rate-limiting rule for POST /api/chat.
