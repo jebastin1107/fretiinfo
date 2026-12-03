@@ -71,7 +71,7 @@ export default {
     let body;
     try {
       const raw = await request.text();
-      if (raw.length > 9000000) return json({ error: "Request too large. Please use a smaller file." }, 413, headers);
+      if (raw.length > 8000000) return json({ error: "Request too large. Please use a smaller file." }, 413, headers);
       body = JSON.parse(raw);
     } catch {
       return json({ error: "Invalid JSON request." }, 400, headers);
@@ -82,7 +82,7 @@ export default {
     if (message.length > 12000) return json({ error: "Message is too long." }, 413, headers);
 
     const contents = [];
-    const history = Array.isArray(body.history) ? body.history.slice(-10) : [];
+    const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
     for (const item of history) {
       if (item && ["user", "model"].includes(item.role) && typeof item.text === "string") {
         contents.push({ role: item.role, parts: [{ text: item.text.slice(0, 6000) }] });
@@ -97,7 +97,7 @@ export default {
       }
       const allowed = ["image/jpeg", "image/png", "image/webp", "text/plain", "text/csv", "application/json", "application/pdf"];
       if (!allowed.includes(attachment.mimeType)) return json({ error: "Unsupported file format. For photos, use JPG, PNG or WEBP." }, 415, headers);
-      if (!attachment.data || attachment.data.length > 7000000) return json({ error: "Attachment is empty or too large. Please use a smaller file." }, 413, headers);
+      if (!attachment.data || attachment.data.length > 5800000) return json({ error: "Attachment is empty or too large. Please use a smaller file." }, 413, headers);
 
       if (attachment.mimeType.startsWith("image/")) {
         parts.push({ inline_data: { mime_type: attachment.mimeType, data: attachment.data } });
@@ -127,7 +127,7 @@ export default {
         body: JSON.stringify({
           system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
           contents,
-          generationConfig: { temperature: 0.3, maxOutputTokens: 1600 }
+          generationConfig: { temperature: 0.25, maxOutputTokens: 3072 }
         })
       });
     } catch {
