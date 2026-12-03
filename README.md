@@ -14,7 +14,8 @@ The frontend calls a separately deployed Cloudflare Worker. See [API_SETUP.md](A
 
 ## Deploy
 
-1. Configure and deploy the Worker using `API_SETUP.md`.
+1. Follow the step-by-step [Cloudflare deployment guide](CLOUDFLARE_DEPLOY.md).
+2. Configure and deploy the Worker using `API_SETUP.md`.
 2. Set the Worker URL in the frontend's `API_BASE_URL` constant.
 3. Deploy the static site through GitHub Pages from the repository's selected branch.
 
