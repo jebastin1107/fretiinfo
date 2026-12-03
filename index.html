@@ -16,6 +16,7 @@
 </main>
 <script>
 const API_BASE_URL="https://frosty-glade-c23a.jebastin1107.workers.dev";
+const API_ROOT=API_BASE_URL.endsWith("/")?API_BASE_URL.slice(0,-1):API_BASE_URL;
 const $=id=>document.getElementById(id);let selectedFile=null,busy=false,chatHistory=[];
 const fertilizerFacts=[
 {re:/\burea\b|யூரியா|यूरिया/i,name:"Urea",text:"Commonly contains 46% nitrogen (N). It supports leafy and vegetative growth and does not supply phosphorus or potassium."},
@@ -68,7 +69,7 @@ $("clear").onclick=()=>{chatHistory=[];$("messages").innerHTML="";$("welcome").c
 document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>send(b.dataset.q));
 async function checkBackend(){
   try{
-    const r=await fetch(API_BASE_URL.replace(/\\/$/,"")+"/health",{method:"GET",cache:"no-store"});
+    const r=await fetch(API_ROOT+"/health",{method:"GET",cache:"no-store"});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.ok){$("status").textContent="Backend unavailable";return}
     $("status").textContent=d.configured?"AI connected · "+(d.model||"Gemini"):"Setup required · API key missing";
